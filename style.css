@@ -1,0 +1,327 @@
+body {
+  background: linear-gradient(120deg, #050505, #0d0d0d);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.menu {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+button {
+  padding: 15px 30px;
+  border-radius: 12px;
+  border: none;
+  background: #b7ff3a;
+  color: black;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow:  rgba(183,255,58,0.35);
+}
+
+.navbar {
+  display: flex;
+  gap: 30px;
+  padding: 20px;
+  background: #0a0a0a;
+}
+
+.nav-item {
+  color: #aaa;
+  cursor: pointer;
+}
+
+.nav-item.active {
+  color: #b7ff3a;
+}
+
+.container {
+  padding: 30px;
+}
+
+.league-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.league-table thead {
+  background: #111;
+}
+
+.league-table th,
+.league-table td {
+  padding: 14px;
+  text-align: center;
+}
+
+.league-table tbody tr {
+  border-bottom: 1px solid #222;
+  transition: background 0.3s;
+}
+
+.league-table tbody tr:hover {
+  background: #151515;
+}
+
+.team-col {
+  text-align: left;
+  padding-left: 20px;
+  min-width: 260px;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.team img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #333;
+}
+.avatar-initial {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2da9ff, #0a8bd8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  font-size: 14px;
+}
+.fixture {
+  background: #111;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fixture span {
+  font-size: 15px;
+}
+
+.fixture input[type="checkbox"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-box {
+  background: #111;
+  padding: 30px;
+  border-radius: 16px;
+  width: 360px;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  color: #aaa;
+}
+
+.score-inputs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.score-inputs input {
+  width: 60px;
+  padding: 8px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.vs {
+  font-weight: bold;
+}
+
+.container {
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .league-table th,
+  .league-table td {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+
+  .team-col {
+    min-width: 200px;
+  }
+
+  .navbar {
+    justify-content: space-around;
+  }
+}
+.container {
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .league-table th,
+  .league-table td {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+
+  .team-col {
+    min-width: 200px;
+  }
+
+  .navbar {
+    justify-content: space-around;
+  }
+}
+
+.my-team {
+  box-shadow: 0 0 12px rgba(0, 255, 100, 0.8);
+  background: rgba(0, 255, 100, 0.08);
+}
+
+.my-team td {
+  color: #b6ffcf;
+  font-weight: bold;
+}
+.installed {
+  padding-top: 0;
+}
+
+/* League title styling */
+.league-title {
+  text-align: center;
+  margin: 18px 0 6px;
+  font-size: 22px;
+  letter-spacing: 0.6px;
+  color: #e6fff0;
+}
+
+/* Responsive: phone-friendly tweaks (full-screen, desktop-like visuals) */
+@media (max-width: 480px) {
+  /* Use the same visual density as desktop, allow horizontal scroll for the table */
+  body { font-size: 15px; }
+  .navbar { padding: 12px; gap: 16px; width: 100vw; box-sizing: border-box; }
+  .nav-item { font-size: 15px; }
+  .container { padding: 8px; width: 100vw; max-width: 100%; margin: 0; box-sizing: border-box; }
+
+  .league-title { font-size: 20px; margin-top: 8px; }
+
+  /* Keep desktop spacing for rows, allow horizontal scroll if needed */
+  .league-table th,
+  .league-table td { padding: 14px 10px; font-size: 15px; }
+  .team-col { min-width: 200px; padding-left: 12px; }
+
+  /* Match desktop avatar sizing */
+  .team img, .avatar-initial { width: 34px; height: 34px; border-radius: 50%; font-size: 14px; }
+
+  /* Fixtures use same spacing as desktop */
+  .fixture { padding: 14px 18px; border-radius: 12px; }
+  .fixture span { font-size: 15px; }
+
+  /* Bigger modal that still fits small screens */
+  .modal-box { width: 96vw; max-width: 420px; padding: 24px; }
+
+  /* Make buttons full-width while retaining desktop padding and look */
+  button { width: 100%; padding: 15px 30px; font-size: 16px; border-radius: 12px; }
+
+  /* Local sign-in stack vertically on narrow screens */
+  #localSignIn { display: flex; flex-direction: column; gap: 8px; }
+  #localSignIn input { width: 100%; }
+  #localSignIn button { width: 100%; }
+
+  /* Footer spacing */
+  footer { padding: 16px 8px; font-size: 13px; }
+
+  /* Menu page: full screen buttons and centered title like desktop */
+  .menu { width: 100vw; min-height: 100vh; padding: 20px; box-sizing: border-box; justify-content: center; align-items: center; gap: 18px; }
+  .menu h1 { font-size: 22px; margin: 6px 0; color: #e6fff0; }
+  .menu button { width: 100%; max-width: 100%; padding: 16px 20px; border-radius: 12px; font-size: 16px; }
+}
+.league-title {
+  text-align: center;
+  font-size: clamp(1rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 20px 0 10px;
+  color: #39ff14; /* luminous green */
+  text-shadow: 
+    0 0 10px rgba(57,255,20,0.6),
+    0 0 30px rgba(57,255,20,0.3);
+  animation: glowPulse 3s ease-in-out infinite,
+             slideDown 1s ease-out;
+}
+
+/* subtle glow breathing */
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 10px rgba(57,255,20,0.6),
+      0 0 30px rgba(57,255,20,0.3);
+  }
+  50% {
+    text-shadow:
+      0 0 20px rgba(57,255,20,0.9),
+      0 0 50px rgba(57,255,20,0.6);
+  }
+}
+
+/* smooth entrance */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 15px 10px;
+  font-size: 0.9rem;
+  color: #9aa4b2;
+  background: rgba(0,0,0,0.2);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  letter-spacing: 0.5px;
+}

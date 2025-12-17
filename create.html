@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <!-- Favicons -->
+  <link href="/gamelogo.jpg" rel="icon">
+  <link href="/gamelogo.jpg" rel="apple-touch-icon">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#00ff88">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="miguel's League">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>miguel's League</title>
+
+<style>
+/* ---------- Root Theme ---------- */
+:root {
+  --bg: #070b12;
+  --card: #0c1220;
+  --accent: #b7ff3a;
+  --accent-soft: rgba(183,255,58,0.35);
+  --text: #e8ecf1;
+  --muted: #8b94a7;
+}
+
+/* ---------- Base ---------- */
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(183,255,58,0.12), transparent),
+    var(--bg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Form Card ---------- */
+.form-box {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+  padding: 30px 24px 32px;
+  border-radius: 22px;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.6),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+  backdrop-filter: blur(8px);
+  animation: rise 0.8s ease both;
+}
+
+/* ---------- Inputs ---------- */
+input[type="text"],
+#leagueName,
+#username {
+  width: min(92vw, 340px);
+  padding: 14px 16px;
+  margin: 10px 0;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition:
+    border 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.25s ease;
+  animation: floatIn 0.6s ease both;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+/* ---------- Button ---------- */
+button {
+  width: min(92vw, 340px);
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #0a1200;
+  background: linear-gradient(135deg, #cfff4d, #9fe600);
+  box-shadow:
+    0 12px 30px rgba(183,255,58,0.25),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  animation: glowPulse 2.5s infinite;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px rgba(183,255,58,0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: auto;
+  padding: 22px 12px;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.6px;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards;
+  animation-delay: 0.6s;
+}
+
+footer span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Animations ---------- */
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 12px 30px rgba(183,255,58,0.25); }
+  50%     { box-shadow: 0 20px 48px rgba(183,255,58,0.45); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Mobile form: full-width and desktop-like visuals */
+@media (max-width: 480px) {
+  .form-box {
+    width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    border-radius: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  input[type="text"], #leagueName, #username, button {
+    width: 100%;
+    max-width: 100%;
+  }
+  button { padding: 14px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+  <div class="form-box">
+    <input id="leagueName" placeholder="League Username">
+    <input id="username" placeholder="Your Username">
+    <button onclick="createLeague()">Create</button>
+  </div>
+
+  <footer>
+    TRILLIONAIRE DESIGNS · <span>Owned by Ruel</span>
+  </footer>
+
+  <!-- Supabase UMD (global) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+  <!-- Inline fallback: if local js/supabase.js fails to load on GitHub Pages, try to initialize client directly from CDN -->
+  <script>
+    (function(){
+      const SUPABASE_URL = 'https://svzldhzuagqsbnxbnjxr.supabase.co';
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN2emxkaHp1YWdxc2JueGJuanhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU4MjUzMjEsImV4cCI6MjA4MTQwMTMyMX0.mq3HOkyF6JLzZtgU2z7twbsVO2pjv9eICNTQFNe43_g';
+      setTimeout(() => {
+        if (!window.supabaseClient && window.supabase && typeof window.supabase.createClient === 'function') {
+          try { window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); console.log('Supabase client initialized by inline fallback'); }
+          catch(e){ console.warn('Inline supabase fallback failed', e); }
+        }
+      }, 600);
+    })();
+  </script>
+  <script src="/supabase.js"></script>
+  <script src="/createLeague.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(() => console.log('SW registered'))
+        .catch(err => console.warn('SW registration failed', err));
+    }
+  </script>
+
+  </body>
+</html>

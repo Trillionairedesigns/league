@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!-- Favicons -->
+  <link href="/gamelogo.jpg" rel="icon">
+  <link href="/gamelogo.jpg" rel="apple-touch-icon">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruel League</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#00ff88">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="miguel's League">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="nav-item active" onclick="showTable()">Table</span>
+  <span class="nav-item" onclick="showFixtures()">Fixtures</span>
+  <span class="nav-item" onclick="location.href='/index.html'">Main Menu</span>
+</nav>
+
+<div class="container">
+  <div id="tableSection">
+    <!-- League table already here -->
+  </div>
+
+  <div id="fixturesSection" style="display:none;">
+    <h2>Fixtures</h2>
+    <div id="fixturesList"></div>
+    <div id="fixturesDebug" style="margin-top:.5rem;color:#b00;font-size:.9rem"></div>
+  </div>
+</div>
+
+<h1 class="league-title">Ruel League</h1>
+
+
+<div id="mainTableContainer" class="container">
+  <h2>League Table</h2>
+
+  <table class="league-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th class="team-col">Team</th>
+        <th>PL</th>
+        <th>W</th>
+        <th>D</th>
+        <th>L</th>
+        <th>GD</th>
+        <th>PTS</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <!-- Teams injected here -->
+    </tbody>
+  </table>
+  <div id="teamCount" style="margin-top:.5rem;color:var(--muted);font-size:.95rem">Teams: 0</div>
+  <div id="ownerHint" style="margin-top:.25rem;color:var(--muted);font-size:.9rem"></div>
+  <div class="owner-controls">
+    <button id="doneBtn" style="display:none; margin-top:0.75rem;">Done (Generate Fixtures)</button>
+  </div>
+  <div id="localSignIn" style="margin-top:.5rem;font-size:.9rem">
+    <input id="localUsername" placeholder="Set local username" style="padding:.25rem;margin-right:.35rem;border-radius:4px;border:1px solid #ccc">
+    <button id="setLocalUsernameBtn" style="padding:.25rem .5rem">Set Local User</button>
+    <button id="clearLocalUsernameBtn" style="padding:.25rem .5rem;margin-left:.35rem">Clear</button>
+  </div>
+</div>
+<div id="resultModal" class="modal hidden">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">✕</span>
+
+    <h3 id="fixtureTitle"></h3>
+
+    <div class="score-inputs">
+      <div>
+        <p id="homeTeam"></p>
+        <input type="number" id="homeScore" min="0">
+      </div>
+
+      <span class="vs">VS</span>
+
+      <div>
+        <p id="awayTeam"></p>
+        <input type="number" id="awayScore" min="0">
+      </div>
+    </div>
+
+    <button onclick="submitResult()">Submit Result</button>
+  </div>
+</div>
+
+<button id="restartBtn" onclick="restartLeague()" style="display:none;">
+  Restart League
+</button>
+
+<button id="continueBtn" onclick="continueLeague()" style="display:none;">
+  Continue League
+</button>
+
+<footer class="app-footer">
+  TRILLIONAIRE DESIGNS – founded by Miguel
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+<script src="/supabase.js"></script>
+<script src="/fixtures.js"></script>
+<script src="/league.js"></script>
+</body>
+</html>
